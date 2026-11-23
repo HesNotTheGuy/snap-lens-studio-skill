@@ -1,6 +1,6 @@
 # Changelog — snap-lens-studio skill
 
-**Stamp:** `2026-10-09.1`
+**Stamp:** `2026-11-22.1`
 
 This file is the sync key for every agent that loads the skill (Grok, Claude, and
 anything cloning from GitHub). Read it **before** editing the skill. If two
@@ -38,11 +38,82 @@ home directories **in the same turn**, then commit, tag with the stamp, and push
 
 ## Known drift (do not ignore)
 
-None as of `2026-10-09.1`. All three copies (Grok home, Claude home, GitHub `main`)
-carry this stamp. Current live pin is LS **5.24.1** (7 Oct 2026, verified on ar.snap.com
-2026-10-09); Spectacles (2024) remains **5.15.4**.
+None as of `2026-11-22.1`. All three copies (Grok home, Claude home, GitHub `main`)
+carry this stamp. Current live pin is LS **5.25.0** (16 Nov 2026, verified on
+lensstudio.com/download 2026-11-22); Spectacles (2024) remains **5.15.4**.
 
 ## Entries
+
+### 2026-11-22.1 — Lens Studio 5.25.0, and the docs move to docs.lensstudio.com
+
+- Pin: mainline **5.25.0** (released 16 Nov 2026; verified on lensstudio.com/download 2026-11-22
+  and installed on the dev box that day). Spectacles (2024) stays **5.15.4**; 5.25 is the last
+  Intel-Mac build. Every per-file version line updated (SKILL.md table, eight reference headers,
+  README), found by grepping the claim ("current/latest/mainline" next to any version).
+- **Docs moved.** `developers.snap.com/lens-studio/*` 301s to `docs.lensstudio.com` (new tree);
+  `ar.snap.com/download` and `/lens-studio-v5` 301 to `lensstudio.com/download`. 306 link
+  occurrences rewritten to their final URLs (136 distinct URLs, every target returned 200). Three
+  redirects landed on a catch-all or a removed page and were replaced by hand: first-lens publish →
+  `publish/submit-and-review/publishing-lens`, built-in AR effects → `get-started/snapchat`, the
+  removed `AnimationMixer` API page → `AnimationPlayer`. SKILL.md's "canonical host" bullet
+  rewritten (it said hardcode `developers.snap.com`). Spectacles and Camera Kit docs stay on
+  `developers.snap.com`.
+- **Reversal:** Text2D custom materials **no longer need Batching Enabled** on 5.25 (release
+  notes; the docs page dropped the line). The 2026-10-09 rule is kept, scoped to 5.24.x, in
+  `materials-rendering-vfx.md`, SKILL.md's router line, fundamentals, interactivity cheat-sheet and
+  the performance note. The 5.25 rule is single-pass Text Data graphs (docs).
+- **Home:** `references/fundamentals-and-workflow.md` — the 5.25.0 paragraph: headline features,
+  redesigned UI (recorded click paths are stale), the **one-way animation-asset conversion**,
+  Push to Device via the signed-in account, MSAA 2x/4x with new RTs at 4x, export failing on
+  SPIR-V errors, Editor API additions (`LensStudio:LensPreview`, `AssetManager.duplicate`,
+  `Text.customMaterial`, RenderTarget `resolutionScale` / `antialiasingQuality`), licensed-music
+  known issue, the typings header (Lens API 387 / client 14.31; the published floor is not
+  measured), and the semantic typings-diff method (a line diff of 5.25 is ~12,000 lines, 653 of
+  them one `getTypeName` change). The device-push steps rewritten for sign-in (pairing page
+  re-read 2026-11-22). MCP: `401` on connect right after the update (token rotated, unlike 5.24).
+- **Home:** `references/scripting.md` § LS 5.25 typings changes (null-typed returns, `TypeName<T>`
+  component tokens, `isNull` type guard, deprecations, `mainPassOverrides` setter, Leaderboard
+  `show` / module-level `submitScore`) and § In-viewport authoring (`@runInEditor`,
+  `isEditorViewport`, `EditorInteractionProfile`, `requestPersistInput`, `exportRequired: false`).
+  Pre-existing error fixed: `isNull` was described as a property; it is a global function.
+- **Home:** `references/interactivity-audio-text-ui-integrations.md` — `capitalizationOverride`,
+  licensed-music known issue, animation-track deprecations + Timeline plugin, Connected Framework
+  open lobbies (rematchmaking removed), `WorldRaycast` note on the Connected-Lenses disabled list,
+  Camera Kit matrix re-checked (still 5.18.x, unsupported list unchanged), SPECS 27: kits renamed
+  InteractionKit / UIKit 4.0, CameraModule still-capture API removed and replaced, new SnapOS
+  modules, SPECS tooling and project changes; 5.25.0 cheat-sheet row.
+- **Home:** `references/snapml-and-generative-ai.md` § 7 — AI Edits, Dreams Animated (both
+  Lens+-subscriber-only Lenses; 10 previews/hour; no music, Music Lyrics or Face Animator) and
+  Animated Face Gen (release notes only; the doc page does not describe it yet).
+- **Correction:** `references/performance-and-publishing.md` — the Lens Creator Rewards page scopes
+  its excluded lens types (colour filters, beautification, static 2D, frames, copies) to **Top
+  Performer Payouts**; it states no type list for Lens+ Payouts. The skill had applied the list to
+  all rewards. AI Edits Lenses noted as Lens+-only. Submission limits and rewards rules re-checked,
+  unchanged (Platinum subscribers named next to Lens+).
+- Smaller: `world-body-and-tracking.md` (`WorldRaycast`, plane classification, SPECS 27 naming),
+  `materials-rendering-vfx.md` (MSAA default, Variable Rate Shading, Vector Texture),
+  `assets-physics-and-collaboration.md` (Exclude From Parent Compounding with the compounding rule
+  from the physics doc, packages, Focus-mode asset sync, forward-only animation format, push via
+  sign-in), `face-tracking-and-effects.md` (Face Generator is Snapchat-only per its badge; the
+  "lensstudio.snapchat.com redirects to the docs" claim corrected), SKILL.md (router lines for the
+  migration, the Text2D reversal, licensed music, MCP 401; the silent-shader section notes the 5.25
+  export check; the RAM figure removed from the unconfirmed list).
+- Pre-existing contradictions from 2026-10-09 resolved: RAM (150 MB is the limit; 120 MB is the
+  Texture Optimization page's texture budget) and "SPECS 27" vs "SPECS / 2026 glasses". The
+  hand-gesture count is still open.
+- Not measured: opening a 5.24.1 project in 5.25.0, the 5.25 MCP tool list, the published
+  Minimum Client Version, whether the editor preview still fails silently on shader errors, and
+  `AssetManager.duplicate`'s GUID behaviour.
+- Functional test before the push: six developer questions (Text2D ignored on 5.25, device push
+  without a Snapcode, AI Edits monetisation, a grade lens and rewards, opening a 5.24.1 project
+  with animations, WorldRaycast + `getComponent` typing) answered by an agent restricted to the
+  skill; all six correct, and no stale 5.24 rule won. It flagged eleven gaps; fixed: a stale
+  Batching Enabled line in a Go-deeper link, the Material / Custom Material label (docs vs notes),
+  "migrates silently" vs the 5.25 prompt, the Pair Status wording, Additional Settings vs the
+  arrow, "cannot earn" hardened past Snap's "may not be issued", WorldRaycast contract
+  (screenPos 0–1 top-left like `getTapPosition()`, result fields, World-mesh requirements,
+  Android/ARCore → `hitTestPlanes`), the old docs host in the assets intro, "Snap+" naming,
+  leftover "paired device" wording. One re-check round: all resolved.
 
 ### 2026-10-09.1 — Lens Studio 5.24.1, and PR #1 brought into the homes
 

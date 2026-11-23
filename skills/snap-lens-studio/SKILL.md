@@ -35,7 +35,8 @@ version-sensitive facts against the live docs this skill points to.
   camera) and **World Lenses** (rear camera). This is what this skill is about.
 - **Spectacles Lenses** = Lenses for Snap's AR glasses — authored in Lens Studio
   but a **distinct target** with its own SDK (Spectacles Interaction Kit, Sync
-  Kit) and a **version pin** (see below).
+  Kit; on SPECS 27 in LS 5.25 these kits are renamed **InteractionKit** and
+  **UIKit 4.0**) and a **version pin** (see below).
 
 ## Pick the delivery target first
 
@@ -44,12 +45,12 @@ model, and which features silently do nothing. Decide this first:
 
 | Target | Lens Studio version | Notes |
 | --- | --- | --- |
-| **Snapchat** (Face / World Lens) | current mainline — **5.24.1** (Oct 7 2026) | file-size/RAM/FPS budgets; `RemoteServiceModule` for approved APIs |
+| **Snapchat** (Face / World Lens) | current mainline — **5.25.0** (Nov 16 2026) | file-size/RAM/FPS budgets; `RemoteServiceModule` for approved APIs |
 | **Spectacles (2024)** | **pinned to 5.15.x** (5.15.4) — *not* mainline | thermal/power budget plus a [≤ 25 MB published-Lens cap](https://developers.snap.com/spectacles/get-started/start-building/publishing-lens); SIK/Sync Kit; `InternetModule` (open `fetch`) |
-| **Camera Kit** (your own iOS/Android/Web app) | pinned per a **drifting LS↔SDK matrix** that stops at **LS 5.18.x** (no rows for 5.19–5.24.1, checked 2026-10-09) — re-check at build | some Lens features are unavailable: Remote Service–enabled Lenses, Licensed Sounds, Scan, VoiceML/TTS, Multi-User, Spatial Persistence. **Ray Tracing: unsupported on Android, supported on iOS.** **Bitmoji IS available**, marked "limited compatibility" — see `interactivity-audio-text-ui-integrations.md` |
+| **Camera Kit** (your own iOS/Android/Web app) | pinned per a **drifting LS↔SDK matrix** that stops at **LS 5.18.x** (no rows for 5.19–5.25.0, checked 2026-11-22) — re-check at build | some Lens features are unavailable: Remote Service–enabled Lenses, Licensed Sounds, Scan, VoiceML/TTS, Spatial Persistence; Multi-User is "Inquire" on mobile, unsupported on Web. **Ray Tracing: unsupported on Android, supported on iOS.** **Bitmoji IS available**, marked "limited compatibility" — see `interactivity-audio-text-ui-integrations.md` |
 
 > Verify the current version and the Spectacles pin at
-> [ar.snap.com/download](https://ar.snap.com/download) (mainline) and
+> [lensstudio.com/download](https://lensstudio.com/download) (mainline) and
 > [ar.snap.com/spectacles](https://ar.snap.com/spectacles) (the 2024 device)
 > before relying on either — these numbers move, and the *docs* surface does not
 > carry them. ⚠️ The Spectacles setup docs say "Download latest Lens Studio" and
@@ -76,8 +77,9 @@ model, and which features silently do nothing. Decide this first:
    bug). Prefer TypeScript class components; keep per-frame `Update` lean.
    (`references/scripting.md`)
 8. **Add interactivity, UI, audio.** (`references/interactivity-audio-text-ui-integrations.md`)
-9. **Preview**, then **test on real devices** via Preview Lens pairing; watch the
-   on-device Bug overlay (SIZE / FPS / RAM / LAT).
+9. **Preview**, then **test on real devices** via **Preview Lens** (LS 5.25+:
+   sign in to Lens Studio with your Snapchat account; Snapcode pairing is gone);
+   watch the on-device Bug overlay (SIZE / FPS / RAM / LAT).
 10. **Optimize to budget** and run the QA stress tests (rapid tapping,
     hold-record, carousel select/deselect, camera swap).
 11. **Configure Project Info, publish,** pass the 3-stage review, distribute via
@@ -128,15 +130,22 @@ measured from the top of a portrait phone frame.
 
 ## How to search the Snap docs effectively
 
-- **Canonical host is `developers.snap.com`.** `docs.snap.com/lens-studio/*`
-  **308-redirects** there. `lensstudio.snapchat.com` no longer points at the docs —
-  it 308-redirects to [easylens.snapchat.com](https://easylens.snapchat.com/)
-  (Snap's consumer Easy Lens tool), so old links on that host are dead ends.
-  Hardcode `developers.snap.com`.
-- **Prefer unversioned `/lens-studio/...` paths.** Versioned copies like
-  `/lens-studio/4.55.1/...` are frozen and stale.
-- **Scripting API:** `developers.snap.com/lens-studio/api/lens-scripting/...` —
-  confirm exact type strings (e.g. `Component.RenderMeshVisual`,
+- **Canonical host is `docs.lensstudio.com` (moved Nov 2026).** Old
+  `developers.snap.com/lens-studio/*` paths now **301** there under a new tree
+  (`/develop/...`, `/publish/...`, `/build-with-ai/...`, `/api/...`), and
+  `docs.snap.com/lens-studio/*` reaches it in two hops. A few old pages land on the
+  generic `get-started/snapchat` home instead of a real page, so a redirect is not
+  proof the page survived. Release notes moved to
+  [lensstudio.com/download](https://lensstudio.com/download). Spectacles docs and
+  Camera Kit still live on `developers.snap.com`. `lensstudio.snapchat.com`
+  308-redirects to [easylens.snapchat.com](https://easylens.snapchat.com/) (Snap's
+  consumer Easy Lens tool), so old links on that host are dead ends.
+- **Pages can be per-target:** `?target=snapchat` / `?target=specs` picks the
+  Snapchat or SPECS variant of the same page.
+- **Prefer unversioned paths.** Versioned copies like
+  `developers.snap.com/lens-studio/4.55.1/...` are frozen and stale.
+- **Scripting API:** `docs.lensstudio.com/api/lens-scripting/<Class>` (e.g.
+  `.../SceneObject`) — confirm exact type strings (e.g. `Component.RenderMeshVisual`,
   `Physics.BodyComponent`) before hardcoding them.
 - **Check the per-feature cross-surface support badge** (Snapchat / Spectacles /
   Camera Kit) before relying on an effect — many features are surface-gated.
@@ -172,8 +181,9 @@ budget, so they affect reach and frame rate, not just project tidiness.
 ## Verification & trust discipline
 
 The reference files are verified against live docs, but a few facts are
-**explicitly flagged as unconfirmed** (e.g. RAM 120 vs 150 MB across pages,
-hand-gesture count, a Face Retouch render-order tip). The 320×320 icon size is
+**explicitly flagged as unconfirmed** (e.g. hand-gesture count, a Face Retouch
+render-order tip). The RAM limit is no longer one of them: the submission
+guidelines say **150 MB** (re-checked 2026-11-22). The 320×320 icon size is
 **not** an open question any more: Snap's docs never state it as a requirement,
 but it is Lens Studio's own default icon size and the MCP icon recipe is verified
 at it (`references/fundamentals-and-workflow.md`). Treat
@@ -213,14 +223,22 @@ source before trusting it.
   must also end on a look worth keeping: a transition whose settled frame was the plain image was
   cut on review. `references/interactivity-audio-text-ui-integrations.md` § First-run tour,
   § Persist settings.
-- **Opening a project in a newer Lens Studio migrates it silently** (5.23.2 → 5.24.0 measured):
+- **Opening a project in a newer Lens Studio migrates it, silently on 5.24** (5.23.2 → 5.24.0 measured):
   `//@component` prepended to JS scripts, packages re-stamped, `iconHash` kept, `BackUp/<old build>.zip`
-  written; lenses published from 5.24 need Snapchat 14.21+. Zip the project first. Details under
-  "Current version" in `references/fundamentals-and-workflow.md`.
-- **Custom Text2D material ignored — text draws with the default text shader and the Logger says
-  the Text Data node requires Batching Enabled** → tick **Batching Enabled** on the material's
-  Shader node. The 5.24.0 preset shipped with it off; 5.24.1 fixed the preset, not materials
-  already made from it. `references/materials-rendering-vfx.md` § Custom Text2D materials.
+  written; lenses published from 5.24 need Snapchat 14.21+. **5.25 adds a one-way step, with a
+  prompt:** a project with animation assets is converted to a compact keyframe format and then no longer
+  opens in earlier Lens Studio versions, and 5.25's typings declare client **14.31** (the
+  published floor is not yet measured). Zip the project first. Details under "Current version"
+  in `references/fundamentals-and-workflow.md`.
+- **Custom Text2D material ignored** — on **5.24.x** the Text Data node needed **Batching
+  Enabled** on the Shader node (the 5.24.0 preset shipped with it off; 5.24.1 fixed the preset).
+  **5.25 removed that requirement**, and a reset Text2D material now has batching off. On 5.25,
+  check the single-pass rule and which material sits in the Text component's material field
+  (labelled **Material** in the docs, **Custom Material** in the 5.25 notes) instead.
+  `references/materials-rendering-vfx.md` § Custom Text2D materials.
+- **Licensed music silent in the Preview panel, lyrics/beat events never fire (LS 5.25 known
+  issue)** → it happens while you are signed in, which Preview Lens now requires. Sign out and
+  reopen the project to test music in Preview; published Lenses are not affected.
 - **5.24 crashes if a build rewrites the OPEN project's graph shader on disk and you then switch
   projects** (twice, 2026-09-11). Park on a project outside the batch before any disk rebuild, and
   wait for the icon-compression/start print after `openProject` before the first preview call.
@@ -231,11 +249,13 @@ source before trusting it.
 - **Spectacles push breaks after a Lens Studio update** → you left the 5.15.x pin.
 - **MCP client shows `401`, `Tool not found`, or no lens-studio tools at all** →
   three different failures with different fixes (rotated token / unclicked plugin
-  trust dialogs / client started before the server). Triage in
+  trust dialogs / client started before the server). Right after the 5.24.1 → 5.25.0
+  update the client got `401` on connect (2026-11-22) — re-copy the token after an
+  update; the 5.24 update had kept it. Triage in
   `references/fundamentals-and-workflow.md` § MCP / Editor API.
 
 - ⛔ **MCP/Editor API — `setEmptyProject()` + `openProject()` hard-crashes LS
-  (5.23.1, verified Aug 2026; still treat as live on 5.23.2 and 5.24).** Do **not** use
+  (5.23.1, verified Aug 2026; still treat as live on 5.23.2, 5.24 and 5.25 — not re-tested).** Do **not** use
   `setEmptyProject()` as a "force reimport" after disk edits, and do **not**
   chain empty→open in one `ExecuteEditorCode` body. Race: transaction still
   holds `AssetImportMetadata` after storage is torn down →
@@ -341,7 +361,10 @@ samples (paint masks, feedback loops, mirrors) hits ALL of these:
 
 A custom code node that fails to compile produces **no magenta, no console error
 and no thrown exception**. The material silently falls back and the Lens keeps
-rendering while quietly doing nothing.
+rendering while quietly doing nothing. **LS 5.25 closes this at export only:**
+the release notes say export now fails when SPIR-V shader compilation fails,
+instead of producing a broken Lens. Whether the editor preview still fails
+silently on 5.25 is not re-measured, so keep running the detector.
 
 **The detector — run it after every scripted shader edit:**
 

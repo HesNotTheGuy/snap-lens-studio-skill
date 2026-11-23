@@ -72,11 +72,12 @@ under Settings → Capabilities → Skills.
 
 ## Accuracy
 
-Every non-trivial claim is cited inline to the official docs at `developers.snap.com`. All ten files
+Every non-trivial claim is cited inline to the official docs, which moved to `docs.lensstudio.com`
+in November 2026 (Spectacles and Camera Kit docs remain on `developers.snap.com`). All ten files
 were re-checked against live documentation in July 2026; corrections included Face Swap's platform
 support, the existence of `InteractionComponent.onTap`, and the Spectacles published-Lens size cap.
 
-Facts are current as of **Lens Studio 5.24.1** (October 2026; re-verified against the live docs on 2026-10-09). Lens Studio ships roughly monthly, so treat version pins as perishable and confirm numbers against the live docs.
+Facts are current as of **Lens Studio 5.25.0** (November 2026; re-verified against the live docs on 2026-11-22). Lens Studio ships roughly monthly, so treat version pins as perishable and confirm numbers against the live docs.
 
 ## Reporting corrections
 
@@ -89,9 +90,11 @@ Especially worth reporting:
 
 - **A cited claim that is now wrong** — a changed budget, a renamed API, a deprecated method still
   shown as current.
-- **A dead or redirected doc link.** These are the skill's citations. One recent example: Snap moved
+- **A dead or redirected doc link.** These are the skill's citations. Two examples: Snap moved
   release notes off `developers.snap.com`, which broke the instruction for checking whether the skill
-  was out of date.
+  was out of date; then in November 2026 the whole Lens Studio doc tree moved to `docs.lensstudio.com`
+  and release notes to `lensstudio.com/download`, and a few old pages now redirect to a generic home
+  page instead of their replacement.
 - **A gotcha that is not here yet.** Field notes come from behavior that is not in the official docs.
 
 Past corrections, so the shape is clear: the face-landmark section taught the deprecated
@@ -100,7 +103,7 @@ Past corrections, so the shape is clear: the face-landmark section taught the de
 Camera Kit" was false. `scene.liveOverlayTarget` was attributed to the wrong API.
 
 Sometimes Snap's own pages disagree. The Spectacles (2024) version pin is stated on the download
-surface and repeated on every release page through 5.24.1 — while the Spectacles *setup docs* are
+surface and repeated on every release page through 5.25.0 — while the Spectacles *setup docs* are
 headed "Download latest Lens Studio" and name no version. Following those setup docs installs a
 build the 2024 hardware will not run. The skill records which surface to trust and why.
 
