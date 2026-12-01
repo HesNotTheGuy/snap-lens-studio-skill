@@ -77,7 +77,7 @@ in November 2026 (Spectacles and Camera Kit docs remain on `developers.snap.com`
 were re-checked against live documentation in July 2026; corrections included Face Swap's platform
 support, the existence of `InteractionComponent.onTap`, and the Spectacles published-Lens size cap.
 
-Facts are current as of **Lens Studio 5.25.0** (November 2026; re-verified against the live docs on 2026-11-22). Lens Studio ships roughly monthly, so treat version pins as perishable and confirm numbers against the live docs.
+Facts are current as of **Lens Studio 5.25.1** (30 November 2026, a patch on 5.25.0; the 5.25 line was re-verified against the live docs on 2026-11-22, the patch on 2026-12-01). Lens Studio ships roughly monthly, so treat version pins as perishable and confirm numbers against the live docs.
 
 ## Reporting corrections
 

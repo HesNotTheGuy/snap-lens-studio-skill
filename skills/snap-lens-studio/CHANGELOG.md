@@ -1,6 +1,6 @@
 # Changelog — snap-lens-studio skill
 
-**Stamp:** `2026-11-22.1`
+**Stamp:** `2026-12-01.1`
 
 This file is the sync key for every agent that loads the skill (Grok, Claude, and
 anything cloning from GitHub). Read it **before** editing the skill. If two
@@ -38,11 +38,42 @@ home directories **in the same turn**, then commit, tag with the stamp, and push
 
 ## Known drift (do not ignore)
 
-None as of `2026-11-22.1`. All three copies (Grok home, Claude home, GitHub `main`)
-carry this stamp. Current live pin is LS **5.25.0** (16 Nov 2026, verified on
-lensstudio.com/download 2026-11-22); Spectacles (2024) remains **5.15.4**.
+GitHub `main` and the Claude home on the machine that made this edit carry `2026-12-01.1`.
+A Grok home was not present on that machine. Any other agent home still on `2026-11-22.1`
+or older must pull before editing. Current live pin is LS **5.25.1** (30 Nov 2026), and
+Spectacles (2024) remains **5.15.4**.
 
 ## Entries
+
+### 2026-12-01.1 — Lens Studio 5.25.1 patch
+
+- **Pin:** mainline **5.25.1** (released 30 Nov 2026), a patch on 5.25.0. Installed and measured on
+  Windows on 2026-12-01 (`App.version` `5.25.1.26112106`). Every "current version" line is updated:
+  SKILL.md table, six reference headers, the snapml quick reference, and README. Dated history
+  lines (the 5.24.1 → 5.25.0 update, the Camera Kit matrix check) are left as they were.
+- **Home:** `references/fundamentals-and-workflow.md`, new "5.25.1" paragraph under Current version.
+  - **`LensPreview.autoReload`:** the API page gives only the type. Measured: it defaults to
+    `true`, and `isOutOfSyncWithProject` exists next to it. With it off, an ML lens still
+    occasionally captured one still frame without its effect (1 of 8 off, 0 of 4 on), so it is
+    not a fix for that glitch.
+  - **Plugin import rule:** measured. A source outside the project still imports into `/`. A
+    destination outside `Assets/` throws `Import destination must be inside an assets directory`.
+    A line was also added to the import warning in § Driving Lens Studio over MCP.
+  - **MCP token kept across 5.25.0 → 5.25.1:** measured. A pre-update project `.mcp.json` matched
+    the post-update token. The "re-copy after every update" wording is softened to "check after
+    every update" in SKILL.md and in both fundamentals mentions.
+  - **Fixes and changes from the release notes:** licensed music in Preview, the Easy Lens crash at
+    sign-in, the asset-compression crash, the corrupted-asset crash, the macOS 2D Editors crash,
+    Home state and platform memory, and the SPECS leftover preview video.
+- **Licensed-music known issue scoped to 5.25.0** in all three places (SKILL.md, fundamentals,
+  interactivity), marked fixed in 5.25.1 per the release notes but not re-measured.
+- **New SKILL.md gotcha:** the import-destination error message, with its fix.
+- **Cheat sheet:** a 5.25.1 row in `interactivity-audio-text-ui-integrations.md`.
+- **`snapml-and-generative-ai.md` § 7:** the Face Generator page was re-read on 2026-12-01. It
+  still lists only the Enhanced, Advanced and Original models, so the Animated type's caps and
+  training time remain unknown.
+- **Not measured:** licensed music in Preview on 5.25.1, the 5.25.1 MCP tool list, and the
+  published Minimum Client Version.
 
 ### 2026-11-22.1 — Lens Studio 5.25.0, and the docs move to docs.lensstudio.com
 

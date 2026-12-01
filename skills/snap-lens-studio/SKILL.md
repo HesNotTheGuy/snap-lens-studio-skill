@@ -45,7 +45,7 @@ model, and which features silently do nothing. Decide this first:
 
 | Target | Lens Studio version | Notes |
 | --- | --- | --- |
-| **Snapchat** (Face / World Lens) | current mainline — **5.25.0** (Nov 16 2026) | file-size/RAM/FPS budgets; `RemoteServiceModule` for approved APIs |
+| **Snapchat** (Face / World Lens) | current mainline — **5.25.1** (Nov 30 2026; patch on 5.25.0) | file-size/RAM/FPS budgets; `RemoteServiceModule` for approved APIs |
 | **Spectacles (2024)** | **pinned to 5.15.x** (5.15.4) — *not* mainline | thermal/power budget plus a [≤ 25 MB published-Lens cap](https://developers.snap.com/spectacles/get-started/start-building/publishing-lens); SIK/Sync Kit; `InternetModule` (open `fetch`) |
 | **Camera Kit** (your own iOS/Android/Web app) | pinned per a **drifting LS↔SDK matrix** that stops at **LS 5.18.x** (no rows for 5.19–5.25.0, checked 2026-11-22) — re-check at build | some Lens features are unavailable: Remote Service–enabled Lenses, Licensed Sounds, Scan, VoiceML/TTS, Spatial Persistence; Multi-User is "Inquire" on mobile, unsupported on Web. **Ray Tracing: unsupported on Android, supported on iOS.** **Bitmoji IS available**, marked "limited compatibility" — see `interactivity-audio-text-ui-integrations.md` |
 
@@ -236,9 +236,13 @@ source before trusting it.
   check the single-pass rule and which material sits in the Text component's material field
   (labelled **Material** in the docs, **Custom Material** in the 5.25 notes) instead.
   `references/materials-rendering-vfx.md` § Custom Text2D materials.
-- **Licensed music silent in the Preview panel, lyrics/beat events never fire (LS 5.25 known
-  issue)** → it happens while you are signed in, which Preview Lens now requires. Sign out and
-  reopen the project to test music in Preview; published Lenses are not affected.
+- **Licensed music silent in the Preview panel, lyrics/beat events never fire (LS 5.25.0 known
+  issue; 5.25.1 fixes it per its release notes)** → it happens while you are signed in, which
+  Preview Lens now requires. On 5.25.0, sign out and reopen the project to test music in
+  Preview. Published Lenses are not affected.
+- **Plugin import throws `Import destination must be inside an assets directory` (LS 5.25.1+)**
+  → the destination path resolves outside `Assets/`. A source file outside the project is still
+  fine. `references/fundamentals-and-workflow.md` § Current version.
 - **5.24 crashes if a build rewrites the OPEN project's graph shader on disk and you then switch
   projects** (twice, 2026-09-11). Park on a project outside the batch before any disk rebuild, and
   wait for the icon-compression/start print after `openProject` before the first preview call.
@@ -250,8 +254,8 @@ source before trusting it.
 - **MCP client shows `401`, `Tool not found`, or no lens-studio tools at all** →
   three different failures with different fixes (rotated token / unclicked plugin
   trust dialogs / client started before the server). Right after the 5.24.1 → 5.25.0
-  update the client got `401` on connect (2026-11-22) — re-copy the token after an
-  update; the 5.24 update had kept it. Triage in
+  update the client got `401` on connect (2026-11-22). The 5.24 update and the 5.25.1 patch
+  kept the token, so check it after every update rather than assume. Triage in
   `references/fundamentals-and-workflow.md` § MCP / Editor API.
 
 - ⛔ **MCP/Editor API — `setEmptyProject()` + `openProject()` hard-crashes LS

@@ -2,7 +2,7 @@
 
 This reference covers the layer of a Lens that turns a static effect into something a user can touch, hear, share, and connect to the outside world: screen-space UI, text (2D and 3D), audio and audio-reactive effects, animation and tweening, multiplayer via Connected Lenses, and the network paths (approved Remote APIs, InternetModule, Remote Service Gateway) plus the three delivery targets that change what's allowed (Snapchat, Camera Kit, Spectacles). The through-line worth internalizing: **the same Lens behaves differently depending on where it runs.** Open-internet `fetch` works on Spectacles and Camera Kit but not in a published Snapchat Lens; a long list of APIs silently no-op inside Connected Lenses; and Spectacles and Camera Kit are each pinned to specific Lens Studio versions. Design for the target, not just the feature.
 
-Version baseline: latest Lens Studio is **5.25.0** (Nov 16, 2026) ([download](https://lensstudio.com/download)); 5.24.1 (Oct 7) and 5.24.0 (Sep 10) precede it.
+Version baseline: latest Lens Studio is **5.25.1** (Nov 30, 2026), a patch on 5.25.0 (Nov 16) ([download](https://lensstudio.com/download)); 5.24.1 (Oct 7) and 5.24.0 (Sep 10) precede it.
 
 ## Table of contents
 - [UI: screen space, Screen Transform, widgets](#ui-screen-space-screen-transform-widgets)
@@ -54,7 +54,7 @@ Audio in a Lens is both playback and a signal source. **`script.audio.play(loops
 - **Spatial audio** — three effects shape how a sound is perceived in 3D: **Distance Effect** (attenuation vs. listener distance), **Directivity Effect** (orientation-based attenuation relative to an Audio Listener), and **Position Effect** (L/R stereo panning, best experienced on headphones).
 - **Mix to Snap** records the Lens's audio and suppresses the microphone during capture, so recorded Snaps carry the Lens soundtrack instead of ambient mic noise.
 - **Audio-reactive visuals** — the **Audio Analyzer** drives visuals from amplitude/frequency. Live microphone input comes from **`MicrophoneAudioProvider.getAudioFrame`** — but note this is **disabled inside Connected Lenses** (see the disabled-APIs list below). VoiceML / speech modules are also available.
-- ⚠️ **LS 5.25 known issue — licensed music in Preview:** while you are signed in (which Preview Lens now requires), licensed music may not play in the Preview panel and lyrics/beat events do not fire — e.g. the "Music Lyrics and Beats" template. Published Lenses are not affected. To test music in Preview, sign out and reopen the project.
+- ⚠️ **LS 5.25.0 known issue — licensed music in Preview (fixed in 5.25.1 per its release notes; not re-measured):** while you are signed in (which Preview Lens now requires), licensed music may not play in the Preview panel and lyrics/beat events do not fire — e.g. the "Music Lyrics and Beats" template. Published Lenses are not affected. To test music in Preview, sign out and reopen the project.
 
 ## Animation and tweening
 
@@ -214,6 +214,13 @@ By default every retake re-runs the lens: parameters snap back to defaults and f
 - **LS 5.24.0** (Sep 10, 2026) — Connected Framework + multiplayer templates, Game Manager, Game Suite 2.0, Physics 2D starter/package, AI Video Transform + AI Photo Duo GenAI plugins, SPECS Account sign-in, Custom Text2D materials; 2D Text default blend → Normal (auto-migrated from PremultipliedAlpha on project update); Editor API `fetch(request, onSuccess, onFailure)` removed → `fetchAsync(request)`; Leaderboard lenses published from 5.24 need Snapchat 14.23; 5.25 = last Intel-Mac build.
 - **LS 5.24.1** (Oct 7, 2026) — patch: Custom Text2D preset fixed (Batching Enabled now on, and required on 5.24.x; text materials made in 5.24.0 need it ticked); batched shaders cost less CPU; Windows without a GPU driver gets a warning instead of a crash; SPECS 27: `CursorVisualMode` renumbered (use names), `createWorldAnchor` declared to return a Promise (found in the typings, not the notes), batched shaders fixed on device. Same `StudioLib.d.ts` header as 5.24.0 (Lens API 377, client 14.21), so the 14.21 floor should hold (not measured).
 - **LS 5.25.0** (Nov 16, 2026) — AI Edits (Lens+-only), Animated Face Gen, Dreams Animated; Timeline plugin; `@runInEditor` in-viewport authoring; Vector Texture asset; Text custom-material field and **no Batching Enabled requirement** for Text2D materials; Push to Device via the signed-in account (Snapcode pairing removed); animation assets converted one-way on open; MSAA 2x/4x with new RTs at 4x; export fails on SPIR-V shader errors; redesigned UI; Connected Framework open lobbies (rematchmaking removed); `LeaderboardModule.show()` / `submitScore(score, onSuccess, onFailure)` added; `capitalizationOverride` replaces the misspelled property; `DeviceTracking` world-mesh hit tests → `WorldRaycast`; SPECS: kits renamed InteractionKit / UIKit 4.0, CameraModule still-capture API replaced. Typings header Lens API 387 / client 14.31 (published floor not measured). Known issue: licensed music silent in Preview while signed in.
+- **LS 5.25.1** (Nov 30, 2026) — patch:
+  - The licensed-music Preview issue is fixed.
+  - `LensPreview.autoReload` (defaults to `true`) lets a plugin preview apply project changes only on `refresh()`.
+  - Plugin imports must land inside the project's asset folders; the source file can be anywhere.
+  - Crash fixes: Easy Lens sign-in, asset compression, corrupted asset files, and macOS 2D Editors with Face Stretch / Liquify / Screen Transform selected.
+  - SPECS: a leftover preview video no longer blocks push or publishing.
+  - Details in `fundamentals-and-workflow.md`.
 - **Camera Kit** — pin LS to the published matrix (top row 5.18.x ↔ Mobile 1.46.x / Web 1.14.x, re-checked 2026-11-22; no rows for 5.19–5.25.0); re-fetch at build time.
 
 ## Go deeper
