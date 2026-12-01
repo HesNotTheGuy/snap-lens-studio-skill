@@ -216,6 +216,63 @@ Key Camera properties: **Layers** (a camera renders only objects whose `layer` i
   tool arguments (they are stable within a version), tell it not to view images, and have it print one
   Python line of per-file size and crop mean instead; a human or a second agent judges the pixels.
 
+### Headless preview from a script: test captures and store videos (LS 5.25, Nov 2026)
+
+`LensStudio:LensPreview` (5.25+) runs the open project's Lens offscreen, with no Preview panel. You
+feed it a video or still image as the camera, then screenshot or record it. It is the most dependable
+way for an agent to make test sheets and the store preview video. It was measured across dozens of
+lenses on 5.25.0 and 5.25.1, including ML lenses.
+
+```ts
+// ExecuteEditorCode { path: "<abs>/capture.ts", args: { clip, out, ms? } }; project already open
+const a: any = args;                                  // cast, or TS rejects unknown props
+const LP: any = await import('LensStudio:LensPreview');
+const PV: any = await import('LensStudio:Preview');
+const G: any = globalThis as any;
+if (!G.__prev) {                                      // ONE instance for every script, ever
+  G.__prev = new LP.LensPreview(pluginSystem);
+  G.__prev.setViewport(new Editor.Size(720, 1280));   // 9:16 store-preview size
+}
+const prev = G.__prev; prev.resume();
+const cfg = new PV.Config(); const inp = new PV.Input();
+inp.type = PV.StreamType.Multimedia;                  // a video file or a still image
+inp.sourcePath = new Editor.Path(a.clip); cfg.input = inp;
+prev.config = cfg;
+await new Promise<void>((r) => { prev.onLensReset.connect(() => r()); prev.refresh(); });
+for (let k = 0; k < 6; k++) await prev.screenshot();  // let tracking / ML settle
+if (a.ms) {                                           // store video
+  const vid = await prev.recordVideo(a.ms);           // 3000 → 720x1280, 30 fps, H.264
+  const sv: any = vid.save(new Editor.Path(a.out)); if (sv && sv.then) await sv;
+  for (let k = 0; k < 5; k++) await prev.screenshot(); // keep alive while the encoder flushes
+} else {
+  (await prev.screenshot()).save(new Editor.Path(a.out));
+}
+prev.pause();                                         // or it keeps rendering in the background
+return a.out;
+```
+
+Rules, each learned from a failure:
+- **Reuse one instance and `pause()` it before returning.** Every `new LensPreview()` keeps rendering
+  after the script ends, so ad-hoc instances pile up and load the GPU until Lens Studio restarts.
+  5.25.1 exposes `dispose()` / `isDisposed`, which is untested here. Keep the instance on `globalThis`
+  so every script shares it.
+- **One capture call at a time.** Two `ExecuteEditorCode` calls sent together drive the same shared
+  instance and corrupt each other's frames.
+- **Wait for `onLensReset` after `refresh()`, then let a few frames pass.** The first frames after a
+  reset come from before tracking or ML has settled. Discard the first capture after opening a
+  project: run one warm-up capture.
+- **An occasional frame comes out with no effect**, especially on ML lenses in a batch of stills.
+  Recapture that one image on its own before blaming the lens. `autoReload = false` (5.25.1) does
+  not prevent it.
+- **Batch in small chunks** (about 4 stills per call). A call that "times out" has often saved its
+  files anyway, so check the output folder before re-running.
+- **`setTimeout` waits inside `ExecuteEditorCode` never fire.** The call hangs until the tool's
+  30 s limit. To wait, `await prev.screenshot()` in a loop (each one advances a frame), or make a
+  separate tool call such as `RunAndCollectLogsTool` with `maxWindowMs`. Open, save and capture
+  belong in separate calls.
+- The capture is a local render. A frame only leaves the machine if you upload it, so keep private
+  test images in a folder outside every project and never import them as assets.
+
 ## Lens icons — full-bleed squares that stick (verified Aug 2026, LS 5.23)
 
 Snapchat's carousel still draws a **circular frame** around every lens button. You cannot ship a free-form non-circle UI chrome. What *does* work — and reads as a stronger "square" tile — is **full-bleed art with no pre-drawn circle, no white margins, no letterbox**. Edge-to-edge pixels fill the circle crop; soft vignette / grade fills the corners instead of empty padding.
@@ -268,6 +325,22 @@ Critical mechanics (measured LS 5.23):
 ```
 
 **Never `project.save()` after step 3.** If the human hits Save and the icon disappears, re-run 2→6.
+
+**LS 5.25 refinement: keep `icon.png` and `preview.mp4` in the PROJECT ROOT** (measured Nov 2026
+across a dozen cloned projects). On open, Lens Studio loads the icon and the store preview from
+`<project>/icon.png` and `<project>/preview.mp4`; `Cache/` holds copies. If the root files are
+missing, the log says `Project info icon is missing` on open, and the **next save writes
+`iconHash` and `videoPreviewHash` as `""`**. Both icon and preview then vanish from Project Settings
+and Publish. This is the usual cause of "my clones lost their icon" when a project folder was
+copied without its root files. A `metaInfo.setIcon` / `setVideoPreview` + save does not persist on
+its own.
+
+Recipe, run while parked on another project:
+1. Put the files at `<project>/icon.png` and `<project>/preview.mp4`, and copy both into `Cache/`.
+2. Write `iconHash` = MD5(icon.png) and `videoPreviewHash` = MD5(preview.mp4) into the `.esproj`.
+3. Reopen the project, save, then re-read the `.esproj` to confirm both hashes are still there.
+
+With the root files present, the hashes survived reopen and save on 5.25.
 
 API surface: `project.metaInfo` → `setIcon`, `isIconSet`, `iconPath`, `lensName`, …
 

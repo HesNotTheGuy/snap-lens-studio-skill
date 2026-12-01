@@ -1,6 +1,6 @@
 # Changelog — snap-lens-studio skill
 
-**Stamp:** `2026-12-01.1`
+**Stamp:** `2026-12-01.2`
 
 This file is the sync key for every agent that loads the skill (Grok, Claude, and
 anything cloning from GitHub). Read it **before** editing the skill. If two
@@ -38,12 +38,36 @@ home directories **in the same turn**, then commit, tag with the stamp, and push
 
 ## Known drift (do not ignore)
 
-GitHub `main` and the Claude home on the machine that made this edit carry `2026-12-01.1`.
-A Grok home was not present on that machine. Any other agent home still on `2026-11-22.1`
+GitHub `main` and the Claude home on the machine that made this edit carry `2026-12-01.2`.
+A Grok home was not present on that machine. Any other agent home still on `2026-12-01.1`
 or older must pull before editing. Current live pin is LS **5.25.1** (30 Nov 2026), and
 Spectacles (2024) remains **5.15.4**.
 
 ## Entries
+
+### 2026-12-01.2 — Headless preview captures, frame feedback, project-root icon + preview
+
+Field notes from scripting Lens Studio 5.25.0 and 5.25.1 over MCP (Nov 2026), on a batch of grade,
+ML-world and frame-feedback lenses.
+- **New:** `references/fundamentals-and-workflow.md` § *Headless preview from a script*. It has a
+  `LensStudio:LensPreview` recipe for still captures and 3 s store videos (720x1280, 30 fps,
+  H.264), plus these rules:
+  - Use one shared instance and pause it, because ad-hoc instances keep rendering.
+  - Send one capture call at a time.
+  - Wait for `onLensReset`, then settle frames and run a warm-up capture.
+  - Recapture an occasional un-effected frame on its own.
+  - Batch in small chunks, and check the output folder after a timeout.
+  - `setTimeout` never fires inside `ExecuteEditorCode`.
+- **New:** `references/materials-rendering-vfx.md` § *Reading the previous frame*. A frame-feedback
+  pattern: a never-cleared Freeze Target RT, a writer material whose alpha is the update mask, and a
+  main post effect that samples the history. Plus the trap that a "3D" code-node graph renders black
+  as a PostEffectVisual.
+- **Refinement:** § *Lens icons*. On 5.25 the icon and store preview load from the project-root
+  `icon.png` / `preview.mp4`; without them the next save blanks `iconHash` and `videoPreviewHash`.
+  It includes a recipe for restoring both. With the root files present, the hashes survived reopen
+  and save.
+- SKILL.md: three router lines (root files, headless preview, frame feedback).
+- Not measured: `LensPreview.dispose()` (new in 5.25.1).
 
 ### 2026-12-01.1 — Lens Studio 5.25.1 patch
 

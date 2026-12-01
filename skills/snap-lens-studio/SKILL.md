@@ -281,7 +281,17 @@ source before trusting it.
   `setEmptyProject`) so Project Settings re-reads the hash. Gate:
   `isIconSet === true` and `iconPath` ends with `Cache/icon.png`. Save after
   the hash patch **wipes** `iconHash` and restores the default grey icon. Full
-  recipe: `references/fundamentals-and-workflow.md` § Lens icons.
+  recipe: `references/fundamentals-and-workflow.md` § Lens icons. **On 5.25, keep
+  `icon.png` and `preview.mp4` in the project root:** without them, the next save blanks
+  both hashes, and copied or cloned projects lose their icon and store preview (same §).
+- **Test captures / store preview videos from a script (5.25+)** → use
+  `LensStudio:LensPreview` offscreen. Reuse **one** instance and `pause()` it after, or it
+  keeps rendering. Wait for `onLensReset`, and send one capture call at a time. `setTimeout`
+  never fires inside `ExecuteEditorCode`. Recipe and rules:
+  `references/fundamentals-and-workflow.md` § Headless preview from a script.
+- **Trails, echoes, slit-scan: an effect that needs its previous frame** → a never-cleared
+  Render Target, with a writer material whose alpha masks which pixels update.
+  `references/materials-rendering-vfx.md` § Reading the previous frame.
 
 ## Render-to-texture (off-screen camera) traps — verified Jul 2026
 

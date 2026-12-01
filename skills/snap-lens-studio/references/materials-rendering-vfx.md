@@ -123,6 +123,29 @@ A custom code node that fails to compile shows **no magenta, no console error an
 - **Locating a subject with min/max over a thresholded scan quantises the result** to 1/N and causes a cliff, banding and frame-to-frame popping at once. Use **weighted moments** (mask value as the weight; centroid plus standard deviation) for a continuous answer at the same tap count.
 - Choose preview media that actually contains what the effect keys off — a "sparkle" that blooms highlights looks broken on flat lighting and sings on point lights. Not every dull result is a bug.
 
+### Reading the previous frame: the frame-feedback pattern (LS 5.25, Nov 2026)
+A post effect cannot sample its own last output. Trails, echoes, slit-scan time warps and smear
+effects all need that, and a Render Target that is never cleared gives it to you. Verified on device-published
+lenses.
+
+1. **Live Camera** (render order −20, an otherwise empty layer) renders into a **Live Target** RT
+   whose clear option is **Background Texture = Device Camera Texture**. This is the clean camera
+   image.
+2. **Freeze Camera** (render order −10, its own layer, clear **None**) renders into a **Freeze
+   Target** RT with **ClearColorOption None**, so last frame's pixels persist. On that layer, a
+   post-effect "writer" material (BlendMode **Normal**) samples Live Target. Its **output alpha** is
+   the update mask: alpha 1 overwrites a pixel with the live frame, alpha 0 keeps the old one, and in
+   between decays it. Code-node `result.a` does feed the final colour's alpha here.
+3. The **main post effect** samples Freeze Target, with or without Live Target as a second texture.
+   That gives you the history plus the live frame.
+4. A script drives the writer's and the main material's parameters (decay, scan position, a restart
+   on tap).
+
+A two-texture post-effect graph (`baseTexture` plus a second `input_texture_2d`) is easiest made by
+copying a working one rather than adding the node by hand (see *Driving a shader from script*).
+Don't use a "3D" / ScreenImage code-node graph as a full-screen post effect: it renders black as a
+PostEffectVisual.
+
 ## Go deeper
 
 - [Materials Overview](https://docs.lensstudio.com/develop/foundation/graphics-materials-and-particles/materials/overview) — the authoritative list of base types, properties, and blend modes.
