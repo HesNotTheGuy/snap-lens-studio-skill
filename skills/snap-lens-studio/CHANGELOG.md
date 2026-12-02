@@ -1,6 +1,6 @@
 # Changelog — snap-lens-studio skill
 
-**Stamp:** `2026-12-01.2`
+**Stamp:** `2026-12-02.1`
 
 This file is the sync key for every agent that loads the skill (Grok, Claude, and
 anything cloning from GitHub). Read it **before** editing the skill. If two
@@ -38,12 +38,19 @@ home directories **in the same turn**, then commit, tag with the stamp, and push
 
 ## Known drift (do not ignore)
 
-GitHub `main` and the Claude home on the machine that made this edit carry `2026-12-01.2`.
-A Grok home was not present on that machine. Any other agent home still on `2026-12-01.1`
-or older must pull before editing. Current live pin is LS **5.25.1** (30 Nov 2026), and
+GitHub `main` and both agent homes on the machine that made this edit carry `2026-12-02.1`.
+Any other agent home still on `2026-12-01.2` or older must pull before editing. Current live pin is LS **5.25.1** (30 Nov 2026), and
 Spectacles (2024) remains **5.15.4**.
 
 ## Entries
+
+### 2026-12-02.1 — Icon must be exactly 320×320
+
+- `references/fundamentals-and-workflow.md` § Lens icons and `SKILL.md` (verification note and
+  icon router line): submission rejects any icon that is not exactly 320×320. A 1024×1024
+  icon comes back invalid; the same art at 320×320 passes. The old "or larger square,
+  then downscale" wording read as if larger was fine; it now says to downscale before installing,
+  and to assert the size on all three icon copies.
 
 ### 2026-12-01.2 — Headless preview captures, frame feedback, project-root icon + preview
 

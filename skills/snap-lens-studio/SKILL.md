@@ -184,9 +184,10 @@ The reference files are verified against live docs, but a few facts are
 **explicitly flagged as unconfirmed** (e.g. hand-gesture count, a Face Retouch
 render-order tip). The RAM limit is no longer one of them: the submission
 guidelines say **150 MB** (re-checked 2026-11-22). The 320×320 icon size is
-**not** an open question any more: Snap's docs never state it as a requirement,
-but it is Lens Studio's own default icon size and the MCP icon recipe is verified
-at it (`references/fundamentals-and-workflow.md`). Treat
+**not** an open question any more: Snap's docs never state it, but submission
+enforces it (measured Dec 2026): a 1024×1024 icon makes the submission come
+back **invalid**, and the same art resized to exactly 320×320 passes
+(`references/fundamentals-and-workflow.md`). Treat
 flagged items as open questions — re-confirm against the official doc before
 asserting them, and prefer the doc link over a remembered number. When installing
 third-party Custom Components / Asset Library items, read the component's real
@@ -273,7 +274,8 @@ source before trusting it.
   `references/fundamentals-and-workflow.md` § MCP / Editor API.
 - ⚠️ **Lens icons — full-bleed squares (no baked circle).** Snapchat still
   **circle-crops** every carousel button; you cannot ship free-form shapes. What
-  *does* pop is a **320×320 full-bleed** PNG: color to every edge, **no** white
+  *does* pop is an **exactly 320×320 full-bleed** PNG (any other size makes the
+  upload come back invalid): color to every edge, **no** white
   margins, **no** pre-drawn circle in the art. **Hook recipe (MCP):**
   `metaInfo.setIcon(path)` (writes `Cache/icon.png`, **do not** `project.save()`)
   → patch `.esproj` `iconHash` = MD5(`Cache/icon.png`) on disk → **reopen the

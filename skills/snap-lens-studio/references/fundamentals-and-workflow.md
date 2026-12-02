@@ -283,10 +283,17 @@ Docs also allow **transparent PNG** icons with an optional Project Settings **Ba
 
 | Do | Don't |
 | --- | --- |
-| **320×320** PNG (or larger square, then downscale) | Rectangle / letterboxed canvas |
+| **Exactly 320×320** PNG: author larger if you like, but downscale before installing | Any other size, including a larger square (the upload comes back **invalid**) |
 | **Full bleed** — color/texture to every edge | White/black ring, circle mask, rounded-rect "button" in the art |
 | High-contrast thumbnail that reads at ~64 px | Tiny centered motif on empty field |
 | One signature look matching the lens | Props/logos/text that fight the carousel circle |
+
+**Size is enforced at submission (measured Dec 2026, LS 5.25.1).** A lens whose installed icon is a
+1024×1024 PNG (copied straight from an image generator into `Assets/Icons/lens_icon_<name>_320x320.png`, so
+the filename says 320 and the pixels do not) uploads fine, then comes back from review as **invalid**. The
+same art resized to exactly 320×320 passes. Lens Studio does not warn about the size and does not
+resize on import, so resize in the install step itself and assert `(320, 320)` on `Assets/Icons/*.png`,
+`icon.png` and `Cache/icon.png` before uploading.
 
 ### Why icons "don't hook" in Project Settings / Publish
 
