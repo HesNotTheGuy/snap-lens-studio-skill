@@ -1,6 +1,6 @@
 # Changelog — snap-lens-studio skill
 
-**Stamp:** `2026-12-02.1`
+**Stamp:** `2026-12-04.1`
 
 This file is the sync key for every agent that loads the skill (Grok, Claude, and
 anything cloning from GitHub). Read it **before** editing the skill. If two
@@ -38,11 +38,20 @@ home directories **in the same turn**, then commit, tag with the stamp, and push
 
 ## Known drift (do not ignore)
 
-GitHub `main` and both agent homes on the machine that made this edit carry `2026-12-02.1`.
-Any other agent home still on `2026-12-01.2` or older must pull before editing. Current live pin is LS **5.25.1** (30 Nov 2026), and
+GitHub `main` and the Claude home on the machine that made this edit carry `2026-12-04.1` (no Grok home there).
+Any other agent home still on `2026-12-02.1` or older must pull before editing. Current live pin is LS **5.25.1** (30 Nov 2026), and
 Spectacles (2024) remains **5.15.4**.
 
 ## Entries
+
+### 2026-12-04.1 — Pre-rendered Lens Previews render as the back camera
+
+- **New troubleshooting line:** `references/fundamentals-and-workflow.md`, under the preview-video entry.
+  Snap's pre-rendered Lens Previews (stock clips in the Lens Thumbnail panel) run the Lens as the
+  **back** camera, while the Preview panel and `LensPreview` captures run as the **front** camera.
+  Logic gated on `CameraFrontEvent` / `CameraBackEvent` shows its back branch in the generated store
+  preview. Workaround: disable the switch, generate, re-enable before submitting. Measured on 5.25.1
+  (turning the switch off flipped the generated preview to the front-camera look).
 
 ### 2026-12-02.1 — Icon must be exactly 320×320
 
