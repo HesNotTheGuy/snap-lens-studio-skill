@@ -1,6 +1,6 @@
 # Changelog — snap-lens-studio skill
 
-**Stamp:** `2026-12-11.1`
+**Stamp:** `2026-12-11.2`
 
 This file is the sync key for every agent that loads the skill (Grok, Claude, and
 anything cloning from GitHub). Read it **before** editing the skill. If two
@@ -13,7 +13,7 @@ stale tree.
 |---|---|
 | `~/.grok/skills/snap-lens-studio/` | Grok |
 | `~/.claude/skills/snap-lens-studio/` | Claude |
-| GitHub | `https://github.com/HesNotTheGuy/snap-lens-studio-skill` (public; owner username only — no catalogue/revenue notes) |
+| GitHub | `https://github.com/HesNotTheGuy/snap-lens-studio-skill` (public) |
 
 GitHub is wired and is the third copy — the sync point for any agent that clones
 rather than reads a home directory. All three must carry the same stamp: edit both
@@ -42,6 +42,12 @@ Check `git log origin/main` for the stamp GitHub carries. Any agent home on an o
 before editing. Current live pin is LS **5.25.1** (30 Nov 2026), and Spectacles (2024) remains **5.15.4**.
 
 ## Entries
+
+### 2026-12-11.2 — wording tidy
+
+- `references/fundamentals-and-workflow.md` § capture: shorter note on where to keep test images.
+- `references/world-body-and-tracking.md` § hung objects: tightened the verification note.
+- `CHANGELOG.md` § Copies: simplified the GitHub row.
 
 ### 2026-12-11.1 — GenAI Suite: one file per generator
 

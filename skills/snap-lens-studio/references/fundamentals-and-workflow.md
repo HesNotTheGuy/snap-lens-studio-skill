@@ -271,8 +271,8 @@ Rules, each learned from a failure:
   30 s limit. To wait, `await prev.screenshot()` in a loop (each one advances a frame), or make a
   separate tool call such as `RunAndCollectLogsTool` with `maxWindowMs`. Open, save and capture
   belong in separate calls.
-- The capture is a local render. A frame only leaves the machine if you upload it, so keep private
-  test images in a folder outside every project and never import them as assets.
+- The capture is a local render. A frame only leaves the machine if you upload it. Keep test
+  images in a folder outside the project so they never get imported as assets.
 
 ## Lens icons — full-bleed squares that stick (verified Aug 2026, LS 5.23)
 
