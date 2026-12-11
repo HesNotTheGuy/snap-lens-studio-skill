@@ -1,6 +1,6 @@
 # Changelog — snap-lens-studio skill
 
-**Stamp:** `2026-12-04.1`
+**Stamp:** `2026-12-09.2`
 
 This file is the sync key for every agent that loads the skill (Grok, Claude, and
 anything cloning from GitHub). Read it **before** editing the skill. If two
@@ -38,11 +38,24 @@ home directories **in the same turn**, then commit, tag with the stamp, and push
 
 ## Known drift (do not ignore)
 
-GitHub `main` and the Claude home on the machine that made this edit carry `2026-12-04.1` (no Grok home there).
-Any other agent home still on `2026-12-02.1` or older must pull before editing. Current live pin is LS **5.25.1** (30 Nov 2026), and
-Spectacles (2024) remains **5.15.4**.
+Check `git log origin/main` for the stamp GitHub carries. Any agent home on an older stamp must pull
+before editing. Current live pin is LS **5.25.1** (30 Nov 2026), and Spectacles (2024) remains **5.15.4**.
 
 ## Entries
+
+### 2026-12-09.2 — Easy Lens looks can be rebuilt in Lens Studio
+
+- `references/performance-and-publishing.md`: replaced "never go through Lens Studio" and "don't re-check the Lens Studio route". The compiled `.lns` still can't be opened, but the look can be rebuilt natively from Lens Studio AI → GenAI Suite (Garment live try-on, AI Edits, Dreams Animated), which gives a lens you can update from Lens Studio with a preview set at publish. Garment facts are from the Snap docs.
+
+### 2026-12-09.1 — Easy Lens lenses can't be published from Lens Studio
+
+- `references/performance-and-publishing.md` § Publishing & review pipeline: new note. Easy Lens builds are server-side; the download is a compiled `.lns` that Lens Studio can't open, and the Asset Library has no Dreams Morphing block. Publish and update them with the CLI and `--preview`. A blank tile is fixed in My Lenses, not by republishing.
+
+### 2026-12-08.1 — Tags: exactly 8, every time
+
+- `references/performance-and-publishing.md` § Publishing details: the tag line was "max 8", so agents
+  handed over 6 or 7. It now says **exactly 8**: Snap blocks a 9th, and fewer than 8 leaves search
+  slots empty. Each tag is one word, letters only, 3+ letters. Count the tags before handing them over.
 
 ### 2026-12-04.1 — Pre-rendered Lens Previews render as the back camera
 

@@ -83,7 +83,8 @@ model, and which features silently do nothing. Decide this first:
 10. **Optimize to budget** and run the QA stress tests (rapid tapping,
     hold-record, carousel select/deselect, camera swap).
 11. **Configure Project Info, publish,** pass the 3-stage review, distribute via
-    Snapcode / Lens Link.
+    Snapcode / Lens Link. **Tags: EXACTLY 8, one word each, 3+ letters. Count them**
+    (see `references/performance-and-publishing.md`).
 
 ## Reference map — load the specific file for exact APIs, budgets, property names
 
