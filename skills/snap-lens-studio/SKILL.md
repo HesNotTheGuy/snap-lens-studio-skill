@@ -103,7 +103,7 @@ strings, numeric budgets, component names) rather than answering from memory.
 | UI, text, audio, tween/animation, multiplayer (Connected Lenses), networking, Camera Kit, Spectacles | `references/interactivity-audio-text-ui-integrations.md` |
 | Asset/texture import pipeline, physics, version control/collaboration, testing & debugging | `references/assets-physics-and-collaboration.md` |
 | File-size/RAM/FPS budgets, profiling, optimization, publishing, review policy | `references/performance-and-publishing.md` |
-| Changelog / Grok↔Claude↔GitHub sync (read before editing this skill) | `CHANGELOG.md` |
+| Changelog / copy sync (read before editing this skill) | `CHANGELOG.md` |
 
 ## Snapchat screen furniture — lens-UI safe zones (device-verified, Jul 2026)
 

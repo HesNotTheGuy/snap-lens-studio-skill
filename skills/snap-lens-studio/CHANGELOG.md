@@ -1,30 +1,26 @@
 # Changelog — snap-lens-studio skill
 
-**Stamp:** `2026-12-11.2`
+**Stamp:** `2026-12-11.3`
 
-This file is the sync key for every agent that loads the skill (Grok, Claude, and
-anything cloning from GitHub). Read it **before** editing the skill. If two
-copies disagree on the stamp, stop and merge — do not stack a new lesson on a
-stale tree.
+This file is the sync key for anyone who edits the skill. Read it **before** editing. If two
+copies disagree on the stamp, stop and merge — do not stack a new lesson on a stale tree.
 
 ## Copies
 
-| Location | Agent |
+| Location | Role |
 |---|---|
-| `~/.grok/skills/snap-lens-studio/` | Grok |
-| `~/.claude/skills/snap-lens-studio/` | Claude |
-| GitHub | `https://github.com/HesNotTheGuy/snap-lens-studio-skill` (public) |
+| GitHub | `https://github.com/HesNotTheGuy/snap-lens-studio-skill` (public): the reference copy |
+| Your agent's skills folder | for example `~/.claude/skills/snap-lens-studio/` |
 
-GitHub is wired and is the third copy — the sync point for any agent that clones
-rather than reads a home directory. All three must carry the same stamp: edit both
-home directories **in the same turn**, then commit, tag with the stamp, and push.
+If you keep the skill in more than one agent's skills folder, update every copy in the same turn,
+so each one carries the same stamp as GitHub.
 
 ## Before you edit
 
-1. Read the stamp in **both** homes and the newest tag on GitHub, then `git fetch` and
+1. Read the stamp in your copy and the newest tag on GitHub, then `git fetch` and
    compare `main` with `origin/main`: a PR merged on GitHub can land with no stamp bump
    and no tag (PR #1 did, 2026-10-07).
-2. If stamps differ, diff the two trees and merge into both before adding work.
+2. If stamps differ, diff the trees and merge before adding work.
 3. The lesson you are adding has **one home** (usually a file under `references/`).
    Do not paste it into SKILL.md *and* a reference. SKILL.md only gets a router
    line if agents would otherwise miss the file.
@@ -32,16 +28,21 @@ home directories **in the same turn**, then commit, tag with the stamp, and push
 ## After you edit
 
 1. Bump the stamp (`YYYY-MM-DD.N`) and add a dated entry below.
-2. Write the **same files** to the other agent home.
+2. Write the **same files** to every skills folder you keep.
 3. Commit, tag with the stamp (`git tag YYYY-MM-DD.N`), and push `main` **with tags**.
-4. Tell the user all three copies now share the new stamp.
+4. Tell the user every copy now shares the new stamp.
 
 ## Known drift (do not ignore)
 
-Check `git log origin/main` for the stamp GitHub carries. Any agent home on an older stamp must pull
+Check `git log origin/main` for the stamp GitHub carries. Any copy on an older stamp must pull
 before editing. Current live pin is LS **5.25.1** (30 Nov 2026), and Spectacles (2024) remains **5.15.4**.
 
 ## Entries
+
+### 2026-12-11.3 — copy-sync wording
+
+- `CHANGELOG.md` § Copies, Before you edit, After you edit: written for any agent's skills folder.
+- `SKILL.md` router: changelog row renamed.
 
 ### 2026-12-11.2 — wording tidy
 
@@ -382,11 +383,11 @@ ML-world and frame-feedback lenses.
 
 ### 2026-09-05.1 — union merge + 5.23.2 pin
 
-- Union of Grok and Claude homes (not a wholesale overwrite of either).
-- Kept Grok editor/MCP lessons: `setEmptyProject`+`openProject` hard-crash,
+- Union of two diverged copies of the skill (not a wholesale overwrite of either).
+- Kept editor/MCP lessons: `setEmptyProject`+`openProject` hard-crash,
   320×320 `iconHash` recipe, no `importExternalFile` of in-project paths,
   GLSL-string hot-reload vs structural graph breakage.
-- Kept Claude product/API lessons: Camera Kit Bitmoji = limited (not unavailable),
+- Kept product/API lessons: Camera Kit Bitmoji = limited (not unavailable),
   Ray Tracing iOS yes / Android no, `Head.onLandmarksUpdate`, `TurnOnEvent`
   deprecated, silent-shader detector, dead-control tests, testing traps.
 - Version pin: mainline **5.23.2** (17 Aug 2026). Spectacles (2024) **5.15.4**.
@@ -403,4 +404,4 @@ ML-world and frame-feedback lenses.
 
 ### 2026-08-27.2 — split audit (no merge)
 
-- File-by-file diff of Grok vs Claude homes. Merge completed in `2026-09-05.1`.
+- File-by-file diff of the two diverged copies. Merge completed in `2026-09-05.1`.
