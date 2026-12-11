@@ -1,18 +1,18 @@
 ---
 name: snap-lens-studio
 description: >-
-  Guide for building Snapchat Lenses (AR) in Snap's Lens Studio — the desktop
-  tool for face/world/body/hand tracking, 3D, materials & VFX, scripting
-  (JavaScript/TypeScript), SnapML custom ML models, generative-AI authoring,
-  UI/audio, physics, and publishing. Use this for Snapchat AR / Lens /
-  "filter" work in Lens Studio: creating or debugging a Lens, face filters,
-  world effects, SnapML, performance or file-size-budget issues, publishing /
-  submission / review, Spectacles Lenses, or Camera Kit integration — and
-  when you need to know what is possible or find the right Snap doc. Trigger
-  on "Snapchat filter/lens", "Lens Studio", ".lsproj"/".esproj", "SnapML", "Spectacles
-  Lens", "Camera Kit", face/world tracking in Snapchat, or lens publishing —
-  including when the user says "filter" loosely. Lens Studio changes across
-  5.x versions; verify specifics against the official docs this skill points to.
+  Guide for building Snapchat Lenses (AR) in Snap's Lens Studio — the desktop tool for
+  face/world/body/hand tracking, 3D, materials & VFX, scripting (JavaScript/TypeScript),
+  SnapML custom ML models, GenAI Suite generators (Style Generator, Face Generator, AI
+  Edits and more), UI/audio, physics, and publishing. Use this for Snapchat AR / Lens /
+  "filter" work in Lens Studio: creating or debugging a Lens, face filters, world effects,
+  SnapML, performance or file-size-budget issues, publishing / submission / review,
+  Spectacles Lenses, or Camera Kit integration — and when you need to know what is
+  possible or find the right Snap doc. Trigger on "Snapchat filter/lens", "Lens Studio",
+  ".lsproj"/".esproj", "SnapML", "GenAI Suite", "Spectacles Lens", "Camera Kit",
+  face/world tracking in Snapchat, or lens publishing — including when the user says
+  "filter" loosely. Lens Studio changes across 5.x versions; verify specifics against
+  the official docs this skill points to.
 license: MIT
 ---
 
@@ -98,7 +98,8 @@ strings, numeric budgets, component names) rather than answering from memory.
 | Face attachment/mesh/**face landmarks**/expressions/retouch, face ML effects | `references/face-tracking-and-effects.md` |
 | World/surface, body, hand, marker, Landmarker/location tracking, segmentation | `references/world-body-and-tracking.md` |
 | Materials/shaders, particles/VFX, lighting, the render pipeline | `references/materials-rendering-vfx.md` |
-| Custom ML models (SnapML) + generative-AI authoring tools | `references/snapml-and-generative-ai.md` |
+| Custom ML models (SnapML) | `references/snapml-and-generative-ai.md` |
+| GenAI Suite generators (Lens Studio AI > GenAI Home Page): picking a tool, prompts, settings, chaining, known issues | `references/genai/README.md`, then one file per generator |
 | UI, text, audio, tween/animation, multiplayer (Connected Lenses), networking, Camera Kit, Spectacles | `references/interactivity-audio-text-ui-integrations.md` |
 | Asset/texture import pipeline, physics, version control/collaboration, testing & debugging | `references/assets-physics-and-collaboration.md` |
 | File-size/RAM/FPS budgets, profiling, optimization, publishing, review policy | `references/performance-and-publishing.md` |

@@ -2,7 +2,7 @@
 
 Lens Studio ships two distinct machine-learning capability families, and keeping them mentally separate is the single most important thing when working in this area. **SnapML** is *bring-your-own-model* custom ML: you train a model somewhere else (PyTorch, TensorFlow, Roboflow), import it as `.onnx` or `.tflite`, and run it on-device through an **ML Component**. It arrived in **Lens Studio 3.0**. The **GenAI Suite** is a set of Snap-hosted, cloud-backed *authoring* tools inside Lens Studio that turn text/image prompts into ready-to-ship assets or ML effects; it graduated from Beta with **Lens Studio 5.0**, and under the hood its generators are themselves "Powered by proprietary SnapML technology." The mental model to hold: SnapML is the *runtime* for classic hand-built models; GenAI is a *content pipeline* that frequently *emits* SnapML models and assets which then run through that same runtime. Sources: [SnapML Overview](https://docs.lensstudio.com/develop/capabilities/snapml/ml-overview), [GenAI Suite blog](https://ar.snap.com/blog/genai-suite-lens-studio-5.0).
 
-> **Platform / version context.** Mainline current is **Lens Studio 5.25.1** (Nov 30, 2026; patch on 5.25.0). 5.25 adds **AI Edits** and **Dreams Animated** (both produce Lenses only Lens+ subscribers can use) and an **Animated** model type in Face Generator — § 7 below. 5.24 (Sep 10, 2026) added two GenAI plugins: **AI Video Transform** (community Video2Video lenses that transform user-recorded video with a text prompt or effect) and **AI Photo Duo** (images featuring two selected identities, prompt templates, optional pose references). **Spectacles (2024) development is pinned to Lens Studio 5.15.x**, not mainline — do not assume mainline features exist there. Prefer unversioned `docs.lensstudio.com/...` doc URLs (the Nov 2026 home of the docs) over versioned `/x.y.z/...` paths. Sources: [Release Notes](https://lensstudio.com/download), [lensstudio.com/download](https://lensstudio.com/download).
+> **Platform / version context.** Mainline current is **Lens Studio 5.25.1** (Nov 30, 2026; patch on 5.25.0). 5.25 adds **AI Edits** and **Dreams Animated** (both produce Lenses only Lens+ subscribers can use) and an **Animated** model type in Face Generator — see `genai/README.md`. 5.24 (Sep 10, 2026) added two GenAI plugins: **AI Video Transform** (community Video2Video lenses that transform user-recorded video with a text prompt or effect) and **AI Photo Duo** (images featuring two selected identities, prompt templates, optional pose references). **Spectacles (2024) development is pinned to Lens Studio 5.15.x**, not mainline — do not assume mainline features exist there. Prefer unversioned `docs.lensstudio.com/...` doc URLs (the Nov 2026 home of the docs) over versioned `/x.y.z/...` paths. Sources: [Release Notes](https://lensstudio.com/download), [lensstudio.com/download](https://lensstudio.com/download).
 
 ---
 
@@ -78,64 +78,17 @@ Spectacles supports **object detection (YOLOv7), classification, semantic segmen
 
 # PART B — GenAI Suite (generative-AI authoring, Lens Studio 5.x)
 
-## What is possible
+The GenAI Suite (**Lens Studio 5.0+**) is a set of Snap-hosted generators that turn text and image prompts into Lens-ready assets or trained ML effects. Generation runs in **Snap's cloud** (sign-in required; not offline); the *output* is what runs on device. Root: [GenAI Suite blog](https://ar.snap.com/blog/genai-suite-lens-studio-5.0).
 
-The GenAI Suite (**Lens Studio 5.0+**) is a set of Snap-hosted generators that turn text/image prompts into Lens-ready assets or trainable ML effects. Generation runs in **Snap's cloud** (account/login required — this is not offline generation); the *output* is what runs on-device. Root: [GenAI Suite blog](https://ar.snap.com/blog/genai-suite-lens-studio-5.0).
+**Per-tool detail lives in `genai/`.** Start at `genai/README.md` (where each tool lives, which one to pick, the shared generate → preview → train → import flow, cross-tool rules and rate limits). Then:
 
-### 1. Lens Studio AI / "Easy Lens" (text-to-Lens, Beta)
+- `genai/chaining.md` — stacking effects through Render Targets, and performance.
+- One file per generator: Style Generator, Face Generator, Face Mask, Garment, Selfie Attachments, Head and Body Generators, Face Animator, Character Skin, AI Edits, AI Portraits, AI Photo Duo, AI Clips, AI Video Transform, Dreams Animated, 3D Asset, 3D Capture, Texture, Character Animation, Lens Icon, and Lens Studio AI (Easy Lens chat + AI Enabled Components).
 
-The live page is titled **"Lens Studio AI (Beta)"** — Beta status is confirmed. Describe a Lens in plain English and **Creator Mode** assembles one from **AI-Enabled Components** ("generate AR experiences through plain text descriptions"). A **Developer Mode** in-editor AI assistant can analyze the scene, debug, fix errors, add Asset Library content and trending music, and — thanks to Lens Studio 5.0's native TypeScript support — work in **JavaScript or TypeScript**; dedicated Developer Modes exist for **VS Code and Cursor**. Hard limits (verbatim): it is **English-only** ("It will not respond" to non-English), and it is **not optimized for back-facing / rear (World) experiences** ("Do not ask Lens Studio AI to build back facing experiences. Lens Studio AI is currently not optimized for it."). Sources: [Lens Studio AI (Beta) / Easy Lens](https://docs.lensstudio.com/build-with-ai/lens-studio-ai/creator-mode), [Creator Mode](https://docs.lensstudio.com/build-with-ai/lens-studio-ai/creator-mode), [Developer Mode](https://docs.lensstudio.com/build-with-ai/clad/set-up/mcp-server).
+Where the two families meet:
 
-### 2. AI-Enabled Components (Blocks)
-
-These are **Custom Components with attached AI metadata** (an `AiMetadata` markdown file), also called **Blocks**, which Creator Mode reads to place and configure them. Examples: **Background Image, Makeup, Screen Sticker**. They pull generated content via **Asset Providers**: **Image** ("full screen image texture with a fixed **4:7 aspect ratio**" — the unusual 4:7 ratio is correct, not a typo), **Sticker** (texture with opacity), **Sprite** (like Sticker but without the white outline), and **3D Object**. Each provider has an **Asset Style** field, which *is* the generation prompt. Source: [AI Enabled Components](https://docs.lensstudio.com/build-with-ai/lens-studio-ai/ai-custom-components).
-
-### 3. Face Generator / "ML Face Effect Generation" — the GenAI→SnapML bridge
-
-Prompt or image → a **trainable custom ML face-effect model** that you import and ship. This is the clearest place GenAI *emits* a SnapML model. Three variants:
-
-| Variant | Prompt cap | Preview time | Notable settings |
-|---|---|---|---|
-| **Enhanced** | ≤ 500 chars | ≤ 5 min | morphs/characters/animal transforms, preserves identity; Reference Strength, Attributes Preservation (hair/headwear), Seed |
-| **Advanced** | ≤ 500 chars | ≤ 20 min | highest quality, strongest prompt control, widest range of reference inputs |
-| **Original** | ≤ 200 chars | ≤ 15 min | preset categories; Effect Intensity, User Identity (Off/Low/Mid/Max), Use Skin Texture, Use Skin Tone, per-feature controls (Eyes, Mouth, Nose, Ears, Brows, Face Contour, Hair) |
-
-After approving a preview, click **"Train model"** — training takes **up to ~2 hours** (confirmed for Enhanced/Advanced) — then import. Effects are confined to a defined face area: "Any part of your design that extends beyond this area will be cropped"; frontal faces are required. Source: [Face Generator](https://docs.lensstudio.com/build-with-ai/genai-suite/face-ml-generation).
-
-### 4. Texture Generator
-
-Text prompt (**≤ 200 chars**) → **a single texture**, imported to the Asset Browser inside a package folder named **"Texture Generation Result."** The docs do **not** state PBR-material sets, normal/roughness maps, or tiling/seamless output — treat it as a single generated texture only. *(The launch blog separately markets "Material Generation," but the current Texture Generator doc page describes a single texture.)* Source: [Texture Generator](https://docs.lensstudio.com/build-with-ai/genai-suite/texture).
-
-### 5. 3D Asset Generation (text-to-3D / image-to-3D)
-
-Generates **a single 3D object** (mesh + textures). Supports a text prompt (with a "Surprise me" random option), an optional image upload (a prompt is still required; square images recommended; no people in source images), and negative prompts. Selectable quality levels trade polycount/texture size against asset size. There is **no multi-object scene reconstruction**. Source: [3D Asset Generation](https://docs.lensstudio.com/build-with-ai/genai-suite/3dag-generation).
-
-### 6. Other GenAI Suite generators (all 5.x)
-
-AI Assistant, ML Face Effects, Immersive ML, Head Morph / Head Generator, Face Mask, Face Animator, Character Skin Generator, AI Portraits/Clips, Style Generator, Garment/Facial-Hair generation, Lens Icon Generation, Bitmoji Animation Generation, 3D Capture, and material/texture generation. *(The launch blog explicitly names AI Assistant, ML Face Effects, Immersive ML, 3D Asset, Head Morph, and "Face Mask, Texture, and Material Generation.")* Source: [GenAI Suite blog](https://ar.snap.com/blog/genai-suite-lens-studio-5.0).
-
-### 7. LS 5.25 additions — Lens+-only GenAI Lenses
-
-All three open from **Lens Studio AI** (top right) → **GenAI Home Page** tab; scroll to the card. Docs re-read 2026-11-22.
-
-- **AI Edits** ([AI Edits](https://docs.lensstudio.com/build-with-ai/genai-suite/ai-edits?target=snapchat)) — the Lens applies **one** embedded edit (a new style, place or look; required **Prompt**, optional **Image Prompt**, **Surprise Me** for an example) to a photo the user takes: on device the user taps, the Lens freezes the camera frame and applies the edit. Flow: **New Effect** → **Generate previews** (up to ~1 min; you can close the plugin and come back) → click the gallery tile to review → **Import** / **Import to project**; the imported component already contains the generation flow.
-- **Dreams Animated** ([Dreams Animated](https://docs.lensstudio.com/build-with-ai/genai-suite/dreams-animated?target=snapchat)) — turns the user's photo into a stylised, non-realistic **animated video** from one embedded prompt (style, scene, motion). **One Person** transforms the user's own photo; **Two People** adds a friends carousel so a chosen friend appears in the clip too — the choice decides which component is imported. Same generate → review → import flow.
-- **Animated Face Gen** — Face Generator (§ 3) gains an **Animated** model type: text prompts, reference images, preview and revise, training progress, import (per the 5.25 release notes; the Face Generator doc page still listed only the Enhanced, Advanced and Original models on 2026-11-22 and 2026-12-01, so the Animated type's prompt caps and training time are unknown).
-
-Rules shared by AI Edits and Dreams Animated (both pages):
-- **Only Lens+ subscribers can use the resulting Lenses.** Push to Device sends the Lens, but it only **opens** on an account with an active Lens+ subscription — test on a Lens+ account.
-- **Building one does not enrol you in Lens+ Payouts** — apply separately (`performance-and-publishing.md` § Lens Creator Rewards).
-- **Up to 10 previews per hour.**
-- **Do not add music, the Music Lyrics component or the Face Animator component** — they do not work with these plugins and can **block publish**.
-- Lens Studio Preview only shows the default person; test other people on a device.
-- Snapchat only (SPECS and both Camera Kits: not supported).
-
-## Common pitfalls
-
-- **GenAI Suite requires Lens Studio 5.0+.** Easy Lens is **still Beta**, **English-only**, and **not optimized for back-facing / World** Lenses — building world experiences with it will underperform.
-- **Face Generator training is slow (up to ~2 hrs) and area-cropped** — design inside the face mask or your work gets clipped.
-- **Generators are cloud/hosted services** (login required) — not offline generation. *(Docs describe cloud generation and login flows but do not publish an explicit quota line.)*
-- **Don't conflate the two families.** Model Zoo and the 7/8 templates are hand-built classic SnapML models; the GenAI generators are separate hosted services that *emit* SnapML models/assets.
+- **Trained GenAI effects run on device.** A Style Generator import is an ML Component holding the trained model; Face Generator, Face Animator and Character Skin Generator are trained too. Part A's "one ML Component per Lens" advice is the reason to check frame rate on a phone when you stack them (`genai/chaining.md` § Performance).
+- **Don't conflate the two.** Model Zoo and the 7/8 templates are hand-built classic SnapML models; the GenAI generators are hosted services that *emit* models and assets.
 
 ---
 
@@ -156,5 +109,4 @@ Rules shared by AI Edits and Dreams Animated (both pages):
 - [Export from PyTorch](https://docs.lensstudio.com/develop/capabilities/snapml/export-from-pytorch) — opset, align_corners, Scale/Bias, Netron.
 - [Performance & Optimization guide](https://docs.lensstudio.com/publish/performance-and-optimization/performance-optimization-guide) — FPS targets, size budget, the "does not count" rule.
 - [SnapML on Spectacles](https://developers.snap.com/spectacles/about-spectacles-features/snapML) — Spectacles-specific limits and NMS-in-JS.
-- [GenAI Suite blog](https://ar.snap.com/blog/genai-suite-lens-studio-5.0) & [Lens Studio AI (Beta)](https://docs.lensstudio.com/build-with-ai/lens-studio-ai/creator-mode) — the generative authoring tools.
-- [Face Generator](https://docs.lensstudio.com/build-with-ai/genai-suite/face-ml-generation) — the GenAI→SnapML face-effect bridge.
+- `genai/README.md` — the GenAI Suite tools, with a doc link in each per-tool file.

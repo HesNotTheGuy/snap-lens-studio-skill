@@ -10,8 +10,8 @@ experiences Lens Studio builds. People often say "filter" when they mean a Lens.
 ## What it covers
 
 The skill is a **router plus references**. `SKILL.md` has methodology and
-cross-cutting notes; nine reference files load on demand, so a materials question
-does not pull SnapML into context.
+cross-cutting notes; nine reference files and a `genai/` folder (one file per GenAI Suite
+generator) load on demand, so a materials question does not pull SnapML into context.
 
 It includes:
 
@@ -52,7 +52,8 @@ skills/snap-lens-studio/
     ├── snapml-and-generative-ai.md
     ├── interactivity-audio-text-ui-integrations.md
     ├── assets-physics-and-collaboration.md
-    └── performance-and-publishing.md
+    ├── performance-and-publishing.md
+    └── genai/        # GenAI Suite: README index, chaining, one file per generator
 ```
 
 SKILL.md is a thin router; the reference files hold the exact APIs, budgets, and property names.

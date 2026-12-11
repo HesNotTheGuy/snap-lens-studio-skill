@@ -118,9 +118,7 @@ stretch.addFeature(name); stretch.removeFeature(name); stretch.clearFeatures();
 ## ML & GenAI face effects
 
 - **Face Morph** (template) — uses External Face Mesh; ships Face Mesh Geometric Shapes (Cube/Sphere + Weight slider + Face Reprojection script) and Face Reprojection - Character (Pin to Mesh, texture transition, Expression Controller). [Face morph](https://docs.lensstudio.com/develop/capabilities/ar/face/face-morph)
-- **Face Generator** (GenAI Suite) — text prompts up to **500 chars** (Enhanced/Advanced) or **200 chars** (Original; Original cannot combine text + image). Preview times: Enhanced ≤5 min, Advanced ≤20 min, Original ≤15 min; training ≤~2 hrs. Covers age/gender/animal/character morph/accessories/hairstyles/beauty/food/shapes. **Snapchat only** — the page's badge marks SPECS and both Camera Kits not supported (re-checked 2026-11-22). LS 5.25 adds an **Animated** model type (release notes; not yet on the doc page) — see `snapml-and-generative-ai.md` § 7, which also covers the 5.25 Lens+-only **AI Edits** and **Dreams Animated** selfie Lenses. [Face ML generation](https://docs.lensstudio.com/build-with-ai/genai-suite/face-ml-generation)
-- **Head Generator** (GenAI Suite) — AI-generates a 3D head driven by expressions; an image reference yields the highest quality. [Head morph generation](https://docs.lensstudio.com/build-with-ai/genai-suite/head-morph-generation)
-- **Face Animator** (GenAI) — animates a face image with the user's expressions. [Face animator](https://docs.lensstudio.com/build-with-ai/genai-suite/face-animator)
+- **GenAI face tools** — **Face Generator** (trained ML on the head crop; Snapchat only), **Face Mask Generator** (a generated texture on the face mesh, no ML), **Head Generator** (a 3D head driven by expressions) and **Face Animator** (animates a face to mimic an uploaded clip). Settings, prompts, limits and wiring: `genai/face-generator.md`, `genai/face-mask-generator.md`, `genai/head-generator.md`, `genai/face-animator.md`.
 
 ## Go deeper
 

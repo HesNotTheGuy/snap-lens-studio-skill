@@ -1,6 +1,6 @@
 # Changelog — snap-lens-studio skill
 
-**Stamp:** `2026-12-09.2`
+**Stamp:** `2026-12-11.1`
 
 This file is the sync key for every agent that loads the skill (Grok, Claude, and
 anything cloning from GitHub). Read it **before** editing the skill. If two
@@ -42,6 +42,28 @@ Check `git log origin/main` for the stamp GitHub carries. Any agent home on an o
 before editing. Current live pin is LS **5.25.1** (30 Nov 2026), and Spectacles (2024) remains **5.15.4**.
 
 ## Entries
+
+### 2026-12-11.1 — GenAI Suite: one file per generator
+
+- **New `references/genai/`** for Snap's GenAI Suite and Lens Studio AI tools in Lens Studio
+  (generating, importing, wiring, settings, performance), each file linking Snap's page for its tool:
+  - `README.md`: where each tool lives, a tool picker (live effects, captured photo/video, assets),
+    the shared generate → preview → train → import flow, the three weighting syntaxes, prompt forms,
+    rate limits, and the Lens+ and no-music rules for the photo and video tools.
+  - `chaining.md`: Snap's three chain tutorials condensed, input hooks, Garment Transfer on top,
+    known issues, performance.
+  - One file per generator: Style Generator, Face Generator, Face Mask Generator, Garment, Selfie
+    Attachments, Head Generator, Body Generator, Face Animator, Character Skin Generator, AI Edits,
+    AI Portraits, AI Photo Duo, AI Clips, AI Video Transform, Dreams Animated, 3D Asset Generation,
+    3D Capture, Texture Generator, Character Animation, Lens Icon Generator, Lens Studio AI.
+  - Every tool file ends with a **Known issues** section, written as symptom → cause → fix, for
+    tool bugs, broken settings, wrong docs and limits found while building.
+- `references/snapml-and-generative-ai.md` Part B is now a pointer to `genai/`; its per-tool facts
+  moved there. Face Generator's Advanced preview time is **up to 3 minutes** (doc page re-read 2026-12-11;
+  it was listed as 20).
+- Pointers to `genai/` in `face-tracking-and-effects.md`, `performance-and-publishing.md`,
+  `fundamentals-and-workflow.md` and `interactivity-audio-text-ui-integrations.md`.
+- `SKILL.md`: one router row for `genai/README.md`, and GenAI trigger words in the description.
 
 ### 2026-12-09.2 — Easy Lens looks can be rebuilt in Lens Studio
 
