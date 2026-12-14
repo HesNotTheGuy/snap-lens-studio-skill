@@ -1,6 +1,6 @@
 # Changelog — snap-lens-studio skill
 
-**Stamp:** `2026-12-11.3`
+**Stamp:** `2026-12-14.1`
 
 This file is the sync key for anyone who edits the skill. Read it **before** editing. If two
 copies disagree on the stamp, stop and merge — do not stack a new lesson on a stale tree.
@@ -38,6 +38,19 @@ Check `git log origin/main` for the stamp GitHub carries. Any copy on an older s
 before editing. Current live pin is LS **5.25.1** (30 Nov 2026), and Spectacles (2024) remains **5.15.4**.
 
 ## Entries
+
+### 2026-12-14.1 — Run GenAI generators from editor code
+
+- **New section:** `references/genai/README.md` § Run generators from editor code. With Lens Studio
+  signed in, `LensStudio:Network`'s `performAuthorizedHttpRequest` reaches the same ML service the
+  GenAI panels use, so an agent can create effects, request previews, train and import from
+  `ExecuteEditorCode` without anyone clicking through the panel. Covers the call flow, the states to
+  poll, the error responses seen, and a download that hung the editor. Measured on 5.25.
+- Pointers added from § Open a generator, § The shared flow, and the `SKILL.md` router row.
+
+### 2026-12-12.1 — Enforce the 320×320 icon in the setter
+
+- `SKILL.md` § Verification: a 512×512 icon also comes back invalid (three lenses, Dec 12). The icon-setting step must refuse any file that is not exactly 320×320 instead of relying on memory.
 
 ### 2026-12-11.3 — copy-sync wording
 

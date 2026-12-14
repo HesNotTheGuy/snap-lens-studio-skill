@@ -99,7 +99,7 @@ strings, numeric budgets, component names) rather than answering from memory.
 | World/surface, body, hand, marker, Landmarker/location tracking, segmentation | `references/world-body-and-tracking.md` |
 | Materials/shaders, particles/VFX, lighting, the render pipeline | `references/materials-rendering-vfx.md` |
 | Custom ML models (SnapML) | `references/snapml-and-generative-ai.md` |
-| GenAI Suite generators (Lens Studio AI > GenAI Home Page): picking a tool, prompts, settings, chaining, known issues | `references/genai/README.md`, then one file per generator |
+| GenAI Suite generators (Lens Studio AI > GenAI Home Page): picking a tool, prompts, settings, chaining, known issues, running them from editor code with no clicking | `references/genai/README.md`, then one file per generator |
 | UI, text, audio, tween/animation, multiplayer (Connected Lenses), networking, Camera Kit, Spectacles | `references/interactivity-audio-text-ui-integrations.md` |
 | Asset/texture import pipeline, physics, version control/collaboration, testing & debugging | `references/assets-physics-and-collaboration.md` |
 | File-size/RAM/FPS budgets, profiling, optimization, publishing, review policy | `references/performance-and-publishing.md` |
@@ -189,7 +189,10 @@ guidelines say **150 MB** (re-checked 2026-11-22). The 320×320 icon size is
 **not** an open question any more: Snap's docs never state it, but submission
 enforces it (measured Dec 2026): a 1024×1024 icon makes the submission come
 back **invalid**, and the same art resized to exactly 320×320 passes
-(`references/fundamentals-and-workflow.md`). Treat
+(`references/fundamentals-and-workflow.md`). A 512×512 icon came back invalid the
+same way (Dec 12, three lenses). Knowing the rule is not enough: make the script that
+sets the icon **refuse** any file that is not exactly 320×320, so a hand-typed resize
+can't slip through. Treat
 flagged items as open questions — re-confirm against the official doc before
 asserting them, and prefer the doc link over a remembered number. When installing
 third-party Custom Components / Asset Library items, read the component's real

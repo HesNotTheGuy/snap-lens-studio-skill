@@ -14,6 +14,7 @@ For custom SnapML models (bring your own `.onnx` / `.tflite`), see `../snapml-an
 - **Toolbar > Lens Studio AI > GenAI Home Page** tab. The panel opens on the GenAI Suite grid; scroll to find a card.
 - **Card missing?** Install the tool's plugin from the **Asset Library** (Style Generator, Face Mask, Selfie Attachments, Head Morph, 3D Asset, 3D Capture, Texture Generator, Character Animation). After install it also opens from the Asset Browser.
 - Most tools have a **Creation Panel** (make and edit), a **Gallery** (every effect with its status) and **Search**. You can close the tool while a job runs; the Gallery tile shows progress.
+- **No clicking needed:** an agent can run Style Generator, Face Generator and AI Edits (and AI Portraits previews) from editor code. See [Run generators from editor code](#run-generators-from-editor-code).
 
 ## Pick a tool
 
@@ -71,6 +72,48 @@ Most generators follow the same steps:
 5. **Copy Settings** makes a variant as a new Gallery effect. The original stays for comparison.
 6. **Train model** (trained tools only), then **Import** on the tile or **Import to Project** on the details page.
 7. Test on a phone with **Preview Lens**.
+
+Steps 2-6 can also run from a script; see the next section.
+
+## Run generators from editor code
+
+The GenAI panels are a front end for Snap's ML service. With Lens Studio open and **signed in**, editor code (the Lens Studio MCP's `ExecuteEditorCode`) can make the same calls itself, so nobody has to click through the panel. Snap doesn't document these endpoints and they can change. **Before the first create, read an existing item on the account:** list effects or dreams (below), then `GET` one by id. That shows the current `effectTypeId`, `dreamType` and `settings` shapes to copy. Only if the account has none, make one in the panel first. Used this way on Style Generator, Face Generator and AI Edits end to end, and on AI Portraits previews (LS 5.25, Nov-Dec 2026). For MCP basics see `../fundamentals-and-workflow.md` § Driving Lens Studio over MCP.
+
+**Transport.** `const Network = await import('LensStudio:Network')`. Build a `new Network.HttpRequest()` and set `url` and `method` (`Network.HttpRequest.Method.Post` / `Get` / `Delete`). For a body, set `body = JSON.stringify(...)` and `contentType = 'application/json'`, or set `body` to a `Network.FormData` for uploads. Send it with `Network.performAuthorizedHttpRequest(req, resp => ...)`. That call adds the signed-in account's auth. Read `resp.statusCode` and `resp.body.toString()`. Wrap the callback in a Promise and `await` it.
+
+**Trained effects (Style Generator, Face Generator):**
+
+| Step | Call |
+|---|---|
+| Reference image (optional) | `POST https://ml.snap.com/api/attachments`, multipart field `file`. Put the returned object into the effect's image-prompt setting. |
+| Create | `POST https://ml.snap.com/api/effects` with `{userNotes, effectTypeId, settings}`. Returns 201 and an `id`. |
+| Previews | `POST https://ml.snapchat.com/api/postprocessing-previews` with `{effectId, postprocessingSettings}`. Poll `GET https://ml.snap.com/api/effects/{id}` until `previewUrl` is set, or `GET https://ml.snapchat.com/api/postprocessing-previews?effectId={id}` until it lists samples. The effect's `state: SUCCESS` and `percentComplete: 100` arrive within about a minute and don't mean the samples are ready. |
+| Train | `POST https://ml.snap.com/api/effects/{id}/models` with the model settings and postprocessing settings. Poll `GET .../effects/{id}/models` until `trainingState` is `SUCCESS`. Training takes hours and fills a slot, so get the user's OK first. |
+| Model file | The trained model's `objectLsUrl` is a signed link to a `.lsc` of a few MB. Fetch it with plain `Network.performHttpRequest`, write `resp.body.toBytes()` with `LensStudio:FileSystem`, then import it with `assetManager.importExternalFileAsync(path, new Editor.Path('/'), Editor.Model.ResultType.Auto)`. |
+| Wire it | As the panel's Import does: an orthographic camera that renders after the main camera, a child with a `ScreenRegionComponent` set to Full Frame, and under that a `ScriptComponent` whose script is the imported asset and whose `inputTexture` is a Device Camera Texture. |
+| List, delete | `GET https://ml.snap.com/api/effects`, paged with `nextPageToken` / `?pageToken=`. `DELETE https://ml.snap.com/api/effects/{id}`. |
+
+**Captured-photo tools (AI Edits; AI Portraits previews):**
+- **List:** `GET https://ml.snap.com/api/dreams?maxPageSize=100`, paged. Read a dream by id to see its type and prompt shape.
+- **Create:** `POST https://ml.snap.com/api/dreams` with `{prompt, seed}`. The seed is an integer sent as a string. `dreamType` picks the tool: with no `dreamType` the job is an AI Portrait. Read the value for AI Edits off a dream made in the panel.
+- **AI Portraits prompt:** the panel joins its Person / Action / Scene fields into one `prompt` string. Read an existing portrait dream to copy the format. Only creating and polling portrait previews is covered here.
+- **AI Edits image prompt:** `POST https://ml.snap.com/api/uploads` (multipart field `media`), then pass the returned `uid` as `referenceUploadUid`.
+- **Poll:** `GET https://ml.snap.com/api/dreams/{id}`. It goes QUEUED, RUNNING, then SUCCESS or FAILED, then auto-packs to PACK_SUCCESS (about 90 s for AI Edits).
+  - `augmentedPrompt` shows Snap's rewrite of the prompt. `augmentedPrompt: null` with FAILED means the text filter rejected the wording: change the words.
+  - `previews[0].targetImageUrl` is a short mp4, not an image.
+- **Import:** do what the tool's plugin importer does. Import the plugin's own `.lsc`, add an orthographic camera with a Full Frame Region and a ScriptComponent, and set the inputs the plugin's config names (the dream's `packId`, the preview video).
+- **Delete:** `DELETE https://ml.snap.com/api/dreams/{id}`. A `GET` should then return 404.
+
+**Known issues (LS 5.25):**
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Lens Studio hangs | preview files downloaded inside `ExecuteEditorCode` | write the URLs to a file and fetch them outside Lens Studio (the single `.lsc` fetch above is fine) |
+| 400 with a limit message on create, or a preview request refused | 5 effects already generating | wait for one to finish, then retry |
+| 400 `Model creation limit reached: 20` on train | per-account training cap (20 seen, not the 5 the docs list) | wait, or delete an unwanted training effect: that frees its slot at once |
+| 400 `Invalid effect settings` | a setting outside its range, or a prompt over the length limit | compare against a panel-made effect |
+| 400 asking for a prompt that meets community guidelines | the text filter rejected a word | change the wording |
+| No sample images yet, though the effect says SUCCESS | the effect is created before its samples | wait for `previewUrl` / listed samples |
 
 ## Cross-tool rules
 
